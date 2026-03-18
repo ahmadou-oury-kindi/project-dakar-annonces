@@ -3,6 +3,9 @@ const express = require('express');
 const app = express();
 const PORT = 3000;
 
+// Middleware pour lire le coprs JSON des requÃªtes
+app.use(express.json());
+
 const annoncesRouter = require('./routes/annonces');
 const categoriesRouter = require('./routes/categories');
 
@@ -23,6 +26,6 @@ app.get('/', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Serveur démarré sur http://localhost:${PORT}`);
-  console.log('Appuyez sur Ctrl +C pour arrêter le serveur');
+  console.log(`Serveur dï¿½marrï¿½ sur http://localhost:${PORT}`);
+  console.log('Appuyez sur Ctrl +C pour arrï¿½ter le serveur');
 });
