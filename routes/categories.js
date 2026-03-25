@@ -1,20 +1,26 @@
-// routes/categories.js
+﻿// routes/categories.js -- version Lab 4 (Sequelize)
+
 const express = require('express');
 const router = express.Router();
-const annonces = require('../data/annonces');
+const Annonce = require('../models/Annonce');
 
-// GET /categories - Liste des cat�gories distinctes
-router.get('/', (req, res) => {
-  // Extraire toutes les cat�gories (avec doublons)
-  const toutesCategories = annonces.map((a) => a.categorie);
+// GET /categories - liste des catégories distinctes
+router.get('/', async (req, res) => {
+  try {
+    const annonces = await Annonce.findAll({
+      attributes: ['categorie'] // sélectionner seulement la colonne categorie
+    });
 
-  // Supprimer les doublons avec Set
-  const categoriesUniques = [...new Set(toutesCategories)].sort();
+    // Extraire et dédoublonner les catégories
+    const categories = [...new Set(annonces.map(a => a.categorie))].sort();
 
-  res.json({
-    total: categoriesUniques.length,
-    categories: categoriesUniques,
-  });
+    res.json({
+      total: categories.length,
+      categories
+    });
+  } catch (err) {
+    res.status(500).json({ erreur: err.message });
+  }
 });
 
 module.exports = router;

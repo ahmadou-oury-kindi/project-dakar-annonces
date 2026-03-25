@@ -25,3 +25,6 @@ Thumbs.db
 
 # VS Code settings
 .vscode/
+
+#  database .sqlite
+*.sqlite
